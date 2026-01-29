@@ -12,14 +12,47 @@ A Model Context Protocol (MCP) server providing full access to the [Coda API v1]
 - Custom domain management
 - Async operation tracking
 
-## Prerequisites
+## Quick Start
 
-- Node.js 18 or higher
-- A Coda API key from [https://coda.io/account](https://coda.io/account) (Account Settings > API)
+The easiest way to use this MCP server is via npx (no installation needed):
+
+1. **Get your Coda API key** from [https://coda.io/account](https://coda.io/account) (Account Settings > API)
+
+2. **Add to your Claude Desktop config:**
+   - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+   - **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+
+```json
+{
+  "mcpServers": {
+    "coda": {
+      "command": "npx",
+      "args": ["-y", "coda-io-mcp@latest"],
+      "env": {
+        "CODA_API_KEY": "your-coda-api-key"
+      }
+    }
+  }
+}
+```
+
+3. **Restart Claude Desktop** and start interacting with your Coda docs!
 
 ## Installation
 
-### Option 1: Install from GitHub (Recommended)
+### Option 1: npx (Recommended)
+
+No installation needed! Just use the Quick Start configuration above. The `npx` command automatically downloads and runs the latest version from npm.
+
+**Benefits:**
+- No manual installation or path configuration
+- Always uses the latest version with `@latest`
+- Works the same on macOS, Windows, and Linux
+- Automatic updates on Claude Desktop restart
+
+### Option 2: Install from GitHub (For Development)
+
+If you want to modify the code or contribute:
 
 ```bash
 # Clone the repository
@@ -32,31 +65,7 @@ npm install
 
 The `prepare` script will automatically build the project after installation.
 
-### Option 2: Install via npm from GitHub
-
-```bash
-npm install -g git+https://github.com/bluestemso/coda-io-mcp.git
-```
-
-This installs the package globally and makes the `coda-io-mcp` command available.
-
-## Configuration
-
-### Get Your Coda API Key
-
-1. Go to [https://coda.io/account](https://coda.io/account)
-2. Navigate to Account Settings > API
-3. Generate a new API token
-4. Copy the token for use in the configuration below
-
-### Configure with Claude Desktop
-
-Add to your Claude Desktop MCP configuration file:
-
-**macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
-**Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
-
-#### If installed via Option 1 (git clone):
+**Claude Desktop Configuration:**
 
 ```json
 {
@@ -74,7 +83,13 @@ Add to your Claude Desktop MCP configuration file:
 
 Replace `/absolute/path/to/coda-io-mcp` with the actual path where you cloned the repository.
 
-#### If installed via Option 2 (npm global):
+### Option 3: Global npm Install
+
+```bash
+npm install -g coda-io-mcp@latest
+```
+
+**Claude Desktop Configuration:**
 
 ```json
 {
@@ -89,9 +104,14 @@ Replace `/absolute/path/to/coda-io-mcp` with the actual path where you cloned th
 }
 ```
 
-**Important**: Replace `your-api-key-here` with your actual Coda API key.
+**Important**: Replace `your-api-key-here` with your actual Coda API key in all configurations.
 
 After adding the configuration, restart Claude Desktop to load the server.
+
+## Prerequisites
+
+- Node.js 18 or higher (required for all installation methods)
+- A Coda API key from [https://coda.io/account](https://coda.io/account) (Account Settings > API)
 
 ## Usage
 

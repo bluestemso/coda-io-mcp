@@ -1,7 +1,8 @@
 {
   "name": "coda-io-mcp",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "MCP server providing full access to the Coda API v1",
+  "publishConfig": { "access": "public" },
   "main": "build/index.js",
   "type": "module",
   "bin": {
