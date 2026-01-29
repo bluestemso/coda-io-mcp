@@ -12,48 +12,51 @@ A Model Context Protocol (MCP) server providing full access to the [Coda API v1]
 - Custom domain management
 - Async operation tracking
 
+## Prerequisites
+
+- Node.js 18 or higher
+- A Coda API key from [https://coda.io/account](https://coda.io/account) (Account Settings > API)
+
 ## Installation
 
+### Option 1: Install from GitHub (Recommended)
+
 ```bash
+# Clone the repository
+git clone https://github.com/bluestemso/coda-io-mcp.git
+cd coda-io-mcp
+
+# Install dependencies and build
 npm install
-npm run build
 ```
+
+The `prepare` script will automatically build the project after installation.
+
+### Option 2: Install via npm from GitHub
+
+```bash
+npm install -g git+https://github.com/bluestemso/coda-io-mcp.git
+```
+
+This installs the package globally and makes the `coda-io-mcp` command available.
 
 ## Configuration
 
-Set your Coda API key as an environment variable:
+### Get Your Coda API Key
 
-```bash
-export CODA_API_KEY=your-api-key-here
-```
+1. Go to [https://coda.io/account](https://coda.io/account)
+2. Navigate to Account Settings > API
+3. Generate a new API token
+4. Copy the token for use in the configuration below
 
-You can get a Coda API key from [https://coda.io/account](https://coda.io/account) under Account Settings > API.
+### Configure with Claude Desktop
 
-## Usage
-
-### Standalone
-
-Run the server directly:
-
-```bash
-node build/index.js
-```
-
-### With MCP Inspector
-
-Test the server with the MCP Inspector:
-
-```bash
-npx @modelcontextprotocol/inspector node build/index.js
-```
-
-### With Claude Desktop
-
-Add to your Claude Desktop MCP configuration:
+Add to your Claude Desktop MCP configuration file:
 
 **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
-
 **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+
+#### If installed via Option 1 (git clone):
 
 ```json
 {
@@ -67,6 +70,58 @@ Add to your Claude Desktop MCP configuration:
     }
   }
 }
+```
+
+Replace `/absolute/path/to/coda-io-mcp` with the actual path where you cloned the repository.
+
+#### If installed via Option 2 (npm global):
+
+```json
+{
+  "mcpServers": {
+    "coda": {
+      "command": "coda-io-mcp",
+      "env": {
+        "CODA_API_KEY": "your-api-key-here"
+      }
+    }
+  }
+}
+```
+
+**Important**: Replace `your-api-key-here` with your actual Coda API key.
+
+After adding the configuration, restart Claude Desktop to load the server.
+
+## Usage
+
+### With Claude Desktop
+
+Once configured, you can use natural language with Claude to interact with your Coda docs. For example:
+
+- "List all my Coda docs"
+- "Create a new doc called 'Project Tracker'"
+- "Add a row to the Tasks table with Status: 'In Progress'"
+- "Get the value of the 'Total Revenue' formula"
+- "Share the doc with user@example.com as editor"
+- "Export the Requirements page as markdown"
+
+### Standalone Testing
+
+Run the server directly (requires `CODA_API_KEY` environment variable):
+
+```bash
+export CODA_API_KEY=your-api-key-here
+node build/index.js
+```
+
+### With MCP Inspector
+
+Test the server with the MCP Inspector:
+
+```bash
+export CODA_API_KEY=your-api-key-here
+npx @modelcontextprotocol/inspector node build/index.js
 ```
 
 ## Available Tools
@@ -159,18 +214,72 @@ Once configured with Claude Desktop, you can ask Claude to:
 - "Share the doc with user@example.com as editor"
 - "Export the Requirements page as markdown"
 
-## Development
+## Troubleshooting
+
+### Server not showing up in Claude Desktop
+
+1. Make sure you've restarted Claude Desktop after adding the configuration
+2. Check that the path to `build/index.js` is correct and absolute (not relative)
+3. Verify your config file is valid JSON (use a JSON validator if needed)
+4. Check Claude Desktop's logs for error messages
+
+### "CODA_API_KEY is required" error
+
+1. Make sure you've added the `env` section with `CODA_API_KEY` in your config
+2. Verify your API key is correct (no extra spaces or quotes)
+3. Ensure you've copied the key correctly from Coda
+
+### Tools not working / API errors
+
+1. Verify your Coda API key has the necessary permissions
+2. Check that you have access to the docs/tables you're trying to access
+3. Some operations require specific permission levels in Coda
+
+### Finding Your Installation Path
+
+If you cloned the repository and need to find the absolute path:
 
 ```bash
+cd coda-io-mcp
+pwd
+```
+
+This will output the full path (e.g., `/Users/yourname/projects/coda-io-mcp`). Use this path + `/build/index.js` in your config.
+
+## Development
+
+For contributors who want to modify or extend the server:
+
+```bash
+# Clone the repository
+git clone https://github.com/bluestemso/coda-io-mcp.git
+cd coda-io-mcp
+
 # Install dependencies
 npm install
 
 # Build
 npm run build
 
-# Watch mode for development
+# Watch mode for development (auto-rebuild on changes)
 npm run watch
 ```
+
+### Project Structure
+
+- `src/index.ts` - MCP server entry point
+- `src/coda-client.ts` - HTTP client for Coda API
+- `src/tools/` - Individual tool implementations (13 modules, 51 tools total)
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
+
+## Support
+
+- **Issues**: [GitHub Issues](https://github.com/bluestemso/coda-io-mcp/issues)
+- **Coda API Documentation**: [https://coda.io/developers/apis/v1](https://coda.io/developers/apis/v1)
+- **MCP Documentation**: [https://modelcontextprotocol.io](https://modelcontextprotocol.io)
 
 ## License
 

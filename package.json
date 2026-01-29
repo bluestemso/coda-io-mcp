@@ -4,14 +4,42 @@
   "description": "MCP server providing full access to the Coda API v1",
   "main": "build/index.js",
   "type": "module",
+  "bin": {
+    "coda-io-mcp": "build/index.js"
+  },
   "scripts": {
     "build": "tsc",
     "watch": "tsc --watch",
     "prepare": "npm run build"
   },
-  "keywords": ["mcp", "coda", "api"],
-  "author": "",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "coda",
+    "coda-api",
+    "api",
+    "claude",
+    "ai",
+    "automation"
+  ],
+  "author": "bluestemso",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bluestemso/coda-io-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bluestemso/coda-io-mcp/issues"
+  },
+  "homepage": "https://github.com/bluestemso/coda-io-mcp#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "build/**/*",
+    "README.md",
+    "LICENSE"
+  ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.4",
     "zod": "^3.23.8"

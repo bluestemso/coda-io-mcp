@@ -1,0 +1,10 @@
+src/
+tsconfig.json
+.env
+.env.*
+*.log
+.DS_Store
+.git/
+.github/
+node_modules/
+*.tsbuildinfo
